@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiosko de Ventas</title>
+	<link href="https://unpkg.com/material-components-web@latest/dist/material-components-web.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+	<script src="https://unpkg.com/material-components-web@latest/dist/material-components-web.min.js"></script>
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+<style>
+        /* Estilo para alinear el título y el botón */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            margin: 0;
+        }
+
+        .header button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>	
+</head>
+<body>
+    <div id="app">
+	
+	
+		<div class="header">
+            <h1 class="total-vintage">Kiosko Juanita</h1>
+            <button onclick="window.open('productos.html', '_blank')">Ir a Productos</button>
+        </div>
+
+        
+		<!-- Campo para buscar el producto -->
+		<input type="text" id="busqueda" placeholder="Escribe el nombre del producto..." />
+		<!-- Div para mostrar códigos de barras asociados -->
+
+
+		<!-- Selector de productos (aparece cuando hay más de un resultado de búsqueda) -->
+		<select id="productos-select" style="display:none;" size="10">
+			<option value="">Selecciona un producto</option>
+		</select>
+
+		<!-- Detalles del producto seleccionado -->
+		<div id="producto-seleccionado" style="display:none;">
+			<p><strong>Producto:</strong> <span id="nombre-producto">
+			
+			</span></p>
+			   
+			<p><strong>Precio:</strong> <span id="precio-producto"></span> <input type="number" id="precio-modificado" style="width: 100px;" />
+			<p><strong>Cantidad:</strong> <input type="number" id="cantidad" value="1" style="width: 60px;" /></p>
+			<button id="agregar-producto">Agregar al ticket</button>
+		</div>
+		<button id="eliminar-codigo">Eliminar Código</button>
+		
+		<!-- Formulario para agregar un nuevo producto -->
+		<div id="nuevo-producto" style="display:none;">
+			<h3>Producto no encontrado. ¿Quieres agregarlo?</h3>
+			<label for="nuevo-nombre">Nombre del Producto:</label>
+			<input type="text" id="nuevo-nombre" placeholder="Nombre del Producto" /><br>
+			<label for="nuevo-precio">Precio:</label>
+			<input type="number" id="nuevo-precio" placeholder="Precio" /><br>
+			<label for="nueva-cantidad">Cantidad:</label>
+			<input type="number" id="nueva-cantidad" value="1" style="width: 60px;" /><br>
+			<button id="agregar-nuevo-producto">Agregar Producto</button>
+		</div>
+
+
+
+        <h2>Ticket de Venta</h2>
+        <table id="ticket" border="1">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Cantidad</th>
+                    <th>Precio</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <p><strong class="total-grande">Total:</strong> <span id="total" class="total-grande">0.00</span></p>
+		<button id="finalizar-ticket">Finalizar Ticket</button> <!-- Botón agregado -->
+		
+		<h2>Ventas del Día</h2>
+		<table id="ventas-dia" border="1">
+			<thead>
+				<tr>
+					<th>Fecha y Hora</th>
+					<th>Importe Total</th>
+				</tr>
+			</thead>
+			<tbody></tbody>
+		</table>
+
+
+    </div>
+	
+	<!-- Modal for Sale Details -->
+	<div id="detalle-venta-modal" class="modal">
+		<div class="modal-content">
+			<span class="close-button">&times;</span>
+			<h3>Detalle de la Venta</h3>
+			<p><strong>Fecha y Hora:</strong> <span id="detalle-fecha-hora"></span></p>
+			<table border="1">
+				<thead>
+					<tr>
+						<th>Producto</th>
+						<th>Cantidad</th>
+						<th>Precio</th>
+						<th>Total</th>
+					</tr>
+				</thead>
+				<tbody id="detalle-items"></tbody>
+			</table>
+		</div>
+	</div>
+
+
+	<script>mdc.autoInit();</script> 
+	<script src="scripts.js"></script>	
+	
+</body>
+</html>

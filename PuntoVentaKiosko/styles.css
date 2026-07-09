@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Creepster&display=swap'); /* Un ejemplo de fuente vintage */
+
+.total-vintage {
+    font-family: 'Creepster', cursive; /* O cualquier otra fuente retro de Google Fonts */
+    font-size: 4em;
+    color: #4b3832; /* Un color marrón oscuro */
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+    background-color: #f5f5dc; /* Un color beige como el papel viejo */
+    padding: 10px 20px;
+    border: 2px solid #4b3832;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+
+h1, h2 {
+    text-align: center;
+}
+
+#app {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+input[type="text"], input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #f2f2f2;
+}
+
+/* Modal styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Black with opacity */
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 600px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: black;
+}
+
+
+.eliminar-btn {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.eliminar-btn:hover {
+    background-color: #d32f2f;
+}
+
+
+.mensaje-flotante {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    background-color: #f8f9fa;
+    color: #333;
+    padding: 15px 20px;
+    border-radius: 5px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 1;
+    transition: opacity 0.5s, transform 0.5s;
+}
+
+.mensaje-flotante.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.mensaje-flotante.error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.mensaje-flotante.desaparecer {
+    opacity: 0;
+    transform: translateY(-20px);
+}
+
+/* Estilo Super Grande/Llamativo (Usado si usas class="total-grande" en el HTML) */
+.total-grande {
+    font-size: 2.5em; 
+    color: #007bff; /* Un color primario de Material para que destaque */
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 10px;
+}
+

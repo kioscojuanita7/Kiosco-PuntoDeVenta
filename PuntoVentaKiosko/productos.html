@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Productos</title>
+    <link rel="stylesheet" href="styles.css"> <!-- Opcional -->
+</head>
+<body>
+    <h1>Gestión de Productos</h1>
+
+    <section>
+        <h2>Agregar Producto</h2>
+        <form id="form-agregar-producto">
+            <label>
+                Nombre del producto:
+                <input type="text" id="nombre-producto" required>
+            </label>
+            <label>
+                Precio:
+                <input type="number" id="precio-producto" required step="0.01">
+            </label>
+            <label>
+                Código de Barras (opcional):
+                <input type="text" id="codigo-producto">
+            </label>
+            <button type="submit">Agregar Producto</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Lista de Productos</h2>
+        <table id="tabla-productos">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Precio</th>
+                    <th>Códigos</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Filas generadas dinámicamente -->
+            </tbody>
+        </table>
+    </section>
+
+    <script src="productos.js"></script>
+</body>
+</html>
